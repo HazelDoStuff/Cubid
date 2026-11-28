@@ -10,6 +10,7 @@ signal power_unlocked(power: Power)
 @export var action_scroll: StringName = &"Scroll"
 @export var wrap_around: bool = true
 @export var unlock_all_for_testing: bool = false
+@export var debug_unlocks: bool = false
 
 var unlocked: Array[Power] = []
 var index: int = 0
@@ -41,11 +42,25 @@ func _physics_process(delta: float) -> void:
 
 
 func on_level_changed(_level: Node) -> void:
+	var current_index := LevelManager.level_index(LevelManager.current_path)
+	var caught_up := false
+	if debug_unlocks:
+		print("level ", LevelManager.current_path, " index ", current_index)
 	for power in powers:
-		if power in unlocked:
+		if power in unlocked or power.unlock_level.is_empty():
 			continue
-		if power.unlock_level == LevelManager.current_path:
+		if debug_unlocks:
+			print("power ", power.display_name, " unlock ", power.unlock_level, " index ", LevelManager.level_index(power.unlock_level))
+		if LevelManager.normalize_path(power.unlock_level) == LevelManager.current_path:
 			unlock(power)
+			continue
+		var unlock_index := LevelManager.level_index(power.unlock_level)
+		if current_index != -1 and unlock_index != -1 and current_index > unlock_index:
+			unlocked.append(power)
+			caught_up = true
+	if caught_up:
+		index = clampi(index, 0, unlocked.size() - 1)
+		power_changed.emit(current_power, index)
 
 
 func unlock(power: Power) -> void:

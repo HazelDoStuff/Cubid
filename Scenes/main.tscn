@@ -3,7 +3,10 @@
 [ext_resource type="Script" uid="uid://dt0itr67yuoof" path="res://Scripts/main.gd" id="1_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://eww8gl1c2wql" path="res://Scenes/player.tscn" id="1_jjgbg"]
 [ext_resource type="Script" uid="uid://cbsjnw4daxd3y" path="res://Scripts/juice_manager.gd" id="3_8gbba"]
-[ext_resource type="Script" uid="uid://buhd1api8wtru" path="res://Scenes/shift_indicator.gd" id="4_jjvhh"]
+[ext_resource type="Script" uid="uid://buhd1api8wtru" path="res://Scripts/shift_indicator.gd" id="4_jjvhh"]
+[ext_resource type="Script" uid="uid://do0ofjyhy77s1" path="res://Scripts/sfx_manager.gd" id="5_kry3j"]
+[ext_resource type="AudioStream" uid="uid://ovmwseloje7s" path="res://Assets/Sounds/jump.wav" id="6_6bp64"]
+[ext_resource type="AudioStream" uid="uid://b38ohnnfctftg" path="res://Assets/Sounds/dead.wav" id="7_344ge"]
 
 [node name="Main" type="Node2D" unique_id=489135043]
 script = ExtResource("1_bo1nx")
@@ -30,3 +33,12 @@ ring_flatness = 0.0
 script = ExtResource("4_jjvhh")
 player = NodePath("../Player")
 radius = 2.5
+
+[node name="SfxManager" type="Node" parent="." unique_id=32317584 node_paths=PackedStringArray("player")]
+script = ExtResource("5_kry3j")
+player = NodePath("../Player")
+jump_sound = ExtResource("6_6bp64")
+jump_pitch_variation = 0.5
+jump_volume_variation_db = 3.0
+death_sound = ExtResource("7_344ge")
+death_pitch_variation = 0.1

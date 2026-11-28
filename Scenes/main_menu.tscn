@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bpruvpcthrut0"]
+
+[ext_resource type="Script" uid="uid://d1popn6yig2gd" path="res://Scripts/main_menu.gd" id="1_menu"]
+[ext_resource type="FontFile" uid="uid://yvu8tgr811ho" path="res://Assets/Futurama thin 30.ttf" id="2_48xlc"]
+
+[node name="MainMenu" type="Control" unique_id=1776125707]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+game_title = "Cubid"
+menu_font = ExtResource("2_48xlc")
+accent_color = Color(0.13333334, 0.58431375, 0.6784314, 1)
+background_color = Color(0.035115726, 0.035118993, 0.06505856, 1)
+title_font_size = 55
+button_font_size = 30
+hint_font_size = 22
+controls_hint = "X: Ability C: Switch Abilities   Esc: Menu - Made by Hazeldostuff"

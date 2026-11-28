@@ -2,6 +2,13 @@ extends Node
 
 signal level_changed(level: Node)
 
+const MENU_SCENE := "res://Scenes/main_menu.tscn"
+const GAME_SCENE := "res://Scenes/main.tscn"
+const LEVEL_FORMAT := "res://Levels/L%d.tscn"
+const LEVEL_COUNT := 14
+
+var start_level_path: String = ""
+
 var container: Node2D
 var player: PlatformerController
 var current_level: Node
@@ -20,6 +27,10 @@ func register(level_container: Node2D, player_node: PlatformerController) -> voi
 
 
 func change_level(scene_path: String, spawn_name: StringName = &"PlayerSpawn", keep_velocity: bool = false) -> void:
+	scene_path = normalize_path(scene_path)
+	if scene_path == MENU_SCENE:
+		go_to_menu()
+		return
 	if switching or scene_path.is_empty() or container == null:
 		return
 	if Time.get_ticks_msec() < unlock_time_msec:
@@ -60,3 +71,44 @@ func reload_level() -> void:
 		return
 	switching = true
 	swap_level.call_deferred(current_path, current_spawn, false)
+
+
+func level_path(index: int) -> String:
+	return LEVEL_FORMAT % index
+
+
+func level_index(path: String) -> int:
+	var resolved := normalize_path(path)
+	for i in LEVEL_COUNT:
+		if level_path(i) == resolved:
+			return i
+	return -1
+
+
+func normalize_path(path: String) -> String:
+	if path.begins_with("uid://"):
+		var id := ResourceUID.text_to_id(path)
+		if ResourceUID.has_id(id):
+			return ResourceUID.get_id_path(id)
+	return path
+
+
+func start_game(index: int) -> void:
+	start_level_path = level_path(index)
+	reset_state()
+	get_tree().change_scene_to_file.call_deferred(GAME_SCENE)
+
+
+func go_to_menu() -> void:
+	start_level_path = ""
+	reset_state()
+	get_tree().change_scene_to_file.call_deferred(MENU_SCENE)
+
+
+func reset_state() -> void:
+	container = null
+	player = null
+	current_level = null
+	current_path = ""
+	switching = false
+	unlock_time_msec = 0

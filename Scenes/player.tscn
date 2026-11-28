@@ -6,7 +6,9 @@
 [ext_resource type="Script" uid="uid://tebxrgnqxu53" path="res://Scripts/power_tint.gd" id="3_x3wgy"]
 [ext_resource type="Script" uid="uid://dpwbw713y3ux0" path="res://Scripts/power.gd" id="4_fkybt"]
 [ext_resource type="Script" uid="uid://cslpxduqto13a" path="res://Scripts/gravity_swap_power.gd" id="5_x3wgy"]
+[ext_resource type="AudioStream" uid="uid://bgpf13ky7yr76" path="res://Assets/Sounds/reversegrav.wav" id="6_f1ek2"]
 [ext_resource type="Script" uid="uid://bqk52s6lef4h2" path="res://Scripts/wall_shift_power.gd" id="7_3smsa"]
+[ext_resource type="AudioStream" uid="uid://bpmgrmfm0tpts" path="res://Assets/Sounds/reversesides.wav" id="8_tx1dd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jamjg"]
 size = Vector2(16, 16)
@@ -14,11 +16,15 @@ size = Vector2(16, 16)
 [sub_resource type="Resource" id="Resource_6t5aa"]
 script = ExtResource("5_x3wgy")
 unlock_level = "uid://clhd82opml77e"
+activate_sound = ExtResource("6_f1ek2")
+pitch_variation = 0.5
 metadata/_custom_type_script = "uid://cslpxduqto13a"
 
 [sub_resource type="Resource" id="Resource_b826g"]
 script = ExtResource("7_3smsa")
 unlock_level = "uid://cf0whriaox2ib"
+activate_sound = ExtResource("8_tx1dd")
+pitch_variation = 0.5
 metadata/_custom_type_script = "uid://bqk52s6lef4h2"
 
 [node name="Player" type="CharacterBody2D" unique_id=671369090]
