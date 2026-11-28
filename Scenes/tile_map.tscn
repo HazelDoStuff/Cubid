@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bw180jji5hep"]
+
+[ext_resource type="Texture2D" uid="uid://be5x18bq63oow" path="res://Assets/TileMap.png" id="1_7yhko"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7yhko"]
+texture = ExtResource("1_7yhko")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0/custom_data_0 = true
+
+[sub_resource type="TileSet" id="TileSet_ykcdr"]
+physics_layer_0/collision_layer = 1
+custom_data_layer_0/name = "hazard"
+custom_data_layer_0/type = 1
+sources/0 = SubResource("TileSetAtlasSource_7yhko")
+
+[node name="tilemap" type="TileMapLayer" unique_id=1590552135]
+tile_set = SubResource("TileSet_ykcdr")

@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://jfkdynk40xsc"]
+
+[ext_resource type="Script" uid="uid://dt0itr67yuoof" path="res://Scripts/main.gd" id="1_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://eww8gl1c2wql" path="res://Scenes/player.tscn" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://cbsjnw4daxd3y" path="res://Scripts/juice_manager.gd" id="3_8gbba"]
+[ext_resource type="Script" uid="uid://buhd1api8wtru" path="res://Scenes/shift_indicator.gd" id="4_jjvhh"]
+
+[node name="Main" type="Node2D" unique_id=489135043]
+script = ExtResource("1_bo1nx")
+first_level = "uid://casyn4grr18nw"
+
+[node name="LevelContainer" type="Node2D" parent="." unique_id=1154384537]
+
+[node name="Player" parent="." unique_id=152551446 instance=ExtResource("1_jjgbg")]
+
+[node name="JuiceManager" type="Node" parent="." unique_id=1511599371 node_paths=PackedStringArray("player")]
+script = ExtResource("3_8gbba")
+player = NodePath("../Player")
+default_color = Color(0, 0.92934746, 0.8564082, 1)
+dust_color = Color(0.29499805, 0.99999994, 0.7162922, 0.8)
+max_shake = 3.0
+death_particles = 5
+dust_particles = 0
+flip_particles = 5
+unlock_particles = 10
+ring_end_radius = 10.0
+ring_flatness = 0.0
+
+[node name="ShiftIndicator" type="Node2D" parent="." unique_id=2027699350 node_paths=PackedStringArray("player")]
+script = ExtResource("4_jjvhh")
+player = NodePath("../Player")
+radius = 2.5

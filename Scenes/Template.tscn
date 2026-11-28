@@ -1,0 +1,19 @@
+[gd_scene format=4 uid="uid://dxqcx70fb7418"]
+
+[ext_resource type="PackedScene" uid="uid://bw180jji5hep" path="res://Scenes/tile_map.tscn" id="1_excnn"]
+[ext_resource type="PackedScene" uid="uid://b8yfo8m0l4rx7" path="res://Scenes/portal.tscn" id="2_rcowq"]
+
+[node name="Template" type="Node2D" unique_id=1279793692]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1467404004]
+anchor_mode = 0
+zoom = Vector2(3, 3)
+
+[node name="tilemap" parent="." unique_id=1590552135 instance=ExtResource("1_excnn")]
+tile_map_data = PackedByteArray("AAABAAsAAAAAAAAAAAACAAsAAAAAAAAAAAADAAsAAAAAAAAAAAAEAAsAAAAAAAAAAAAFAAsAAAAAAAAAAAAGAAsAAAAAAAAAAAAHAAsAAAAAAAAAAAAIAAsAAAAAAAAAAAAJAAsAAAAAAAAAAAAKAAsAAAAAAAAAAAALAAsAAAAAAAAAAAAMAAsAAAAAAAAAAAANAAsAAAAAAAAAAAAOAAsAAAAAAAAAAAAPAAsAAAAAAAAAAAAQAAsAAAAAAAAAAAARAAsAAAAAAAAAAAASAAsAAAAAAAAAAAATAAsAAAAAAAAAAAAUAAsAAAAAAAAAAAAVAAsAAAAAAAAAAAAWAAsAAAAAAAAAAAA=")
+
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=1267227814]
+position = Vector2(41, 142)
+
+[node name="Portal" parent="." unique_id=1267431807 instance=ExtResource("2_rcowq")]
+position = Vector2(360, 147)

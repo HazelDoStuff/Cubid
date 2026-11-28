@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b8yfo8m0l4rx7"]
+
+[ext_resource type="Texture2D" uid="uid://cea36rlnxwdao" path="res://Assets/Goal.png" id="1_j20fm"]
+[ext_resource type="Script" uid="uid://c2muny40vmgn8" path="res://Scripts/level_portal.gd" id="1_oi2tk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jamjg"]
+size = Vector2(16, 16)
+
+[node name="Portal" type="Area2D" unique_id=1267431807]
+script = ExtResource("1_oi2tk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1742100479]
+shape = SubResource("RectangleShape2D_jamjg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=124535769]
+texture = ExtResource("1_j20fm")

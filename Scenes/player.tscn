@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://eww8gl1c2wql"]
+
+[ext_resource type="Script" uid="uid://6dwdsabuhjoe" path="res://Scripts/player_controller.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://bp1ag32c1egj7" path="res://Assets/Player.png" id="2_onrkg"]
+[ext_resource type="Script" uid="uid://cwooxfieymamp" path="res://Scripts/power_manager.gd" id="3_6t5aa"]
+[ext_resource type="Script" uid="uid://tebxrgnqxu53" path="res://Scripts/power_tint.gd" id="3_x3wgy"]
+[ext_resource type="Script" uid="uid://dpwbw713y3ux0" path="res://Scripts/power.gd" id="4_fkybt"]
+[ext_resource type="Script" uid="uid://cslpxduqto13a" path="res://Scripts/gravity_swap_power.gd" id="5_x3wgy"]
+[ext_resource type="Script" uid="uid://bqk52s6lef4h2" path="res://Scripts/wall_shift_power.gd" id="7_3smsa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jamjg"]
+size = Vector2(16, 16)
+
+[sub_resource type="Resource" id="Resource_6t5aa"]
+script = ExtResource("5_x3wgy")
+unlock_level = "uid://clhd82opml77e"
+metadata/_custom_type_script = "uid://cslpxduqto13a"
+
+[sub_resource type="Resource" id="Resource_b826g"]
+script = ExtResource("7_3smsa")
+unlock_level = "uid://cf0whriaox2ib"
+metadata/_custom_type_script = "uid://bqk52s6lef4h2"
+
+[node name="Player" type="CharacterBody2D" unique_id=671369090]
+scale = Vector2(0.75, 0.75)
+script = ExtResource("1_onrkg")
+max_speed = 175.0
+ground_acceleration = 2800.0
+ground_friction = 3200.0
+jump_height = 45.0
+time_to_apex = 0.3
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1914476014 node_paths=PackedStringArray("power_manager")]
+texture = ExtResource("2_onrkg")
+script = ExtResource("3_x3wgy")
+power_manager = NodePath("../Power")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=805496916]
+shape = SubResource("RectangleShape2D_jamjg")
+
+[node name="Power" type="Node" parent="." unique_id=341849720]
+script = ExtResource("3_6t5aa")
+powers = Array[ExtResource("4_fkybt")]([SubResource("Resource_6t5aa"), SubResource("Resource_b826g")])
