@@ -18,4 +18,6 @@ background_color = Color(0.035115726, 0.035118993, 0.06505856, 1)
 title_font_size = 55
 button_font_size = 30
 hint_font_size = 22
+menu_button_size = Vector2(64, 40)
+level_button_size = Vector2(48, 48)
 controls_hint = "Left Shift: Move Left - Right Shift: Move Right - X: Ability - C: Switch Abilities -  Esc: Menu - Made by Hazeldostuff"

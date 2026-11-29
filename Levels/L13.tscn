@@ -6,7 +6,7 @@
 
 [sub_resource type="LabelSettings" id="LabelSettings_jamjg"]
 font = ExtResource("3_y1w75")
-font_size = 40
+font_size = 35
 
 [node name="Template" type="Node2D" unique_id=1279793692]
 
@@ -29,5 +29,5 @@ offset_left = 868.0
 offset_top = 161.0
 offset_right = 993.0
 offset_bottom = 195.0
-text = "L13- Finale"
+text = "L13- Finale?"
 label_settings = SubResource("LabelSettings_jamjg")
