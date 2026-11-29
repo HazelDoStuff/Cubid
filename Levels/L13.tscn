@@ -22,7 +22,7 @@ position = Vector2(89, 512)
 
 [node name="Portal" parent="." unique_id=1267431807 instance=ExtResource("2_y1w75")]
 position = Vector2(776, 73)
-target_level = "uid://b6j5k7kdp4ehu"
+target_level = "uid://cickdi5lxhcfj"
 
 [node name="Label" type="Label" parent="." unique_id=1205636306]
 offset_left = 868.0

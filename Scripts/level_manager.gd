@@ -4,9 +4,9 @@ signal level_changed(level: Node)
 
 const MENU_SCENE := "res://Scenes/main_menu.tscn"
 const GAME_SCENE := "res://Scenes/main.tscn"
-const LEVEL_FORMAT := "res://Levels/L%d.tscn"
-const LEVEL_COUNT := 14
+const LEVELS_DIR := "res://Levels"
 
+var level_paths: Array[String] = []
 var start_level_path: String = ""
 
 var container: Node2D
@@ -17,6 +17,10 @@ var current_spawn: StringName = &"PlayerSpawn"
 var switching: bool = false
 var portal_lockout: float = 0.4
 var unlock_time_msec: int = 0
+
+
+func _ready() -> void:
+	refresh_levels()
 
 
 func register(level_container: Node2D, player_node: PlatformerController) -> void:
@@ -73,16 +77,32 @@ func reload_level() -> void:
 	swap_level.call_deferred(current_path, current_spawn, false)
 
 
+func refresh_levels() -> void:
+	level_paths.clear()
+	var dir := DirAccess.open(LEVELS_DIR)
+	if dir == null:
+		return
+	var pattern := RegEx.new()
+	pattern.compile("^L\\d+\\.tscn$")
+	for file_name in dir.get_files():
+		var clean := file_name.trim_suffix(".remap")
+		if pattern.search(clean) != null:
+			level_paths.append(LEVELS_DIR + "/" + clean)
+	level_paths.sort_custom(func(a: String, b: String) -> bool: return level_number(a) < level_number(b))
+
+
+func level_number(path: String) -> int:
+	return int(path.get_file().trim_prefix("L").trim_suffix(".tscn"))
+
+
 func level_path(index: int) -> String:
-	return LEVEL_FORMAT % index
+	if index < 0 or index >= level_paths.size():
+		return ""
+	return level_paths[index]
 
 
 func level_index(path: String) -> int:
-	var resolved := normalize_path(path)
-	for i in LEVEL_COUNT:
-		if level_path(i) == resolved:
-			return i
-	return -1
+	return level_paths.find(normalize_path(path))
 
 
 func normalize_path(path: String) -> String:
@@ -94,6 +114,8 @@ func normalize_path(path: String) -> String:
 
 
 func start_game(index: int) -> void:
+	if level_path(index).is_empty():
+		return
 	start_level_path = level_path(index)
 	reset_state()
 	get_tree().change_scene_to_file.call_deferred(GAME_SCENE)

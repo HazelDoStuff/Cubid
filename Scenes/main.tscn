@@ -22,12 +22,13 @@ player = NodePath("../Player")
 default_color = Color(0, 0.92934746, 0.8564082, 1)
 dust_color = Color(0.29499805, 0.99999994, 0.7162922, 0.8)
 max_shake = 3.0
-death_particles = 5
-dust_particles = 0
+death_particles = 25
+dust_particles = 2
 flip_particles = 5
 unlock_particles = 10
-ring_end_radius = 10.0
-ring_flatness = 0.0
+ring_start_radius = 5.0
+ring_end_radius = 13.0
+ring_flatness = 0.2
 
 [node name="ShiftIndicator" type="Node2D" parent="." unique_id=2027699350 node_paths=PackedStringArray("player")]
 script = ExtResource("4_jjvhh")

@@ -7,7 +7,7 @@ texture = ExtResource("1_7yhko")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 1:0/0 = 0
-1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6.017395, -6.0460486, 6.016943, -5.96842, 5.9522457, 6.0007696, -5.887548, 5.96842)
 1:0/0/custom_data_0 = true
 
 [sub_resource type="TileSet" id="TileSet_ykcdr"]

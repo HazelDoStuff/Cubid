@@ -17,6 +17,7 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 [autoload]
 
 LevelManager="*uid://bos7g2m7gd437"
+Music="*uid://c1o72q6h50ldh"
 
 [display]
 

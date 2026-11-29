@@ -10,6 +10,7 @@ extends Control
 @export var menu_button_size: Vector2 = Vector2(120.0, 24.0)
 @export var level_button_size: Vector2 = Vector2(36.0, 26.0)
 @export var level_columns: int = 7
+@export var max_grid_height: float = 120.0
 @export var controls_hint: String = "Left Shift: use power   Right Shift: switch power   Esc: menu"
 
 var main_panel: Control
@@ -81,19 +82,26 @@ func build_level_panel() -> void:
 	box.add_theme_constant_override("separation", 8)
 	center.add_child(box)
 	var heading := Label.new()
-	heading.text = "Select Level"
+	heading.text = "Select Level" if not LevelManager.level_paths.is_empty() else "No levels found"
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	heading.add_theme_font_size_override("font_size", button_font_size + 6)
 	heading.add_theme_color_override("font_color", accent_color)
 	box.add_child(heading)
+	var count := LevelManager.level_paths.size()
+	var rows := ceili(float(count) / float(level_columns))
+	var scroll := ScrollContainer.new()
+	scroll.follow_focus = true
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.custom_minimum_size = Vector2(level_columns * (level_button_size.x + 4.0), minf(rows * (level_button_size.y + 4.0), max_grid_height))
+	box.add_child(scroll)
 	var grid := GridContainer.new()
 	grid.columns = level_columns
 	grid.add_theme_constant_override("h_separation", 4)
 	grid.add_theme_constant_override("v_separation", 4)
-	box.add_child(grid)
-	for i in LevelManager.LEVEL_COUNT:
+	scroll.add_child(grid)
+	for i in count:
 		var button := Button.new()
-		button.text = str(i)
+		button.text = str(LevelManager.level_number(LevelManager.level_paths[i]))
 		button.custom_minimum_size = level_button_size
 		style_button(button)
 		button.pressed.connect(on_level_pressed.bind(i))
@@ -140,7 +148,8 @@ func show_main() -> void:
 func show_levels() -> void:
 	main_panel.visible = false
 	level_panel.visible = true
-	first_level_button.grab_focus()
+	if first_level_button != null:
+		first_level_button.grab_focus()
 
 
 func on_play_pressed() -> void:

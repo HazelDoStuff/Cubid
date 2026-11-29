@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://c1o72q6h50ldh"]
+
+[ext_resource type="AudioStream" uid="uid://0bvhgl2mxyyv" path="res://Assets/Sounds/i n v e s t.mp3" id="1_fbmny"]
+
+[node name="Music" type="Node" unique_id=1814734813]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1005232202]
+stream = ExtResource("1_fbmny")
+volume_db = -15.0
+autoplay = true
+parameters/looping = true

@@ -29,5 +29,5 @@ offset_left = 204.0
 offset_top = 15.0
 offset_right = 426.0
 offset_bottom = 38.0
-text = "L11-Labyrinth"
+text = "L10-Labyrinth"
 label_settings = SubResource("LabelSettings_jamjg")
