@@ -101,7 +101,7 @@ func build_level_panel() -> void:
 	scroll.add_child(grid)
 	for i in count:
 		var button := Button.new()
-		button.text = str(LevelManager.level_number(LevelManager.level_paths[i]))
+		button.text = LevelManager.level_label(LevelManager.level_paths[i])
 		button.custom_minimum_size = level_button_size
 		style_button(button)
 		button.pressed.connect(on_level_pressed.bind(i))

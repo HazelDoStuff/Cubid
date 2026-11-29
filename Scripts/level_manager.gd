@@ -83,16 +83,36 @@ func refresh_levels() -> void:
 	if dir == null:
 		return
 	var pattern := RegEx.new()
-	pattern.compile("^L\\d+\\.tscn$")
+	pattern.compile("^L\\d+[A-Za-z]*\\.tscn$")
 	for file_name in dir.get_files():
 		var clean := file_name.trim_suffix(".remap")
 		if pattern.search(clean) != null:
 			level_paths.append(LEVELS_DIR + "/" + clean)
-	level_paths.sort_custom(func(a: String, b: String) -> bool: return level_number(a) < level_number(b))
+	level_paths.sort_custom(level_less)
+
+
+func level_label(path: String) -> String:
+	return path.get_file().trim_prefix("L").trim_suffix(".tscn")
 
 
 func level_number(path: String) -> int:
-	return int(path.get_file().trim_prefix("L").trim_suffix(".tscn"))
+	return level_label(path).to_int()
+
+
+func level_suffix(path: String) -> String:
+	var label := level_label(path)
+	var i := 0
+	while i < label.length() and label[i] >= "0" and label[i] <= "9":
+		i += 1
+	return label.substr(i)
+
+
+func level_less(a: String, b: String) -> bool:
+	var number_a := level_number(a)
+	var number_b := level_number(b)
+	if number_a != number_b:
+		return number_a < number_b
+	return level_suffix(a) < level_suffix(b)
 
 
 func level_path(index: int) -> String:
