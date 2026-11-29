@@ -28,7 +28,7 @@ flip_particles = 5
 unlock_particles = 10
 ring_start_radius = 5.0
 ring_end_radius = 13.0
-ring_flatness = 0.2
+ring_flatness = 0.0
 
 [node name="ShiftIndicator" type="Node2D" parent="." unique_id=2027699350 node_paths=PackedStringArray("player")]
 script = ExtResource("4_jjvhh")
